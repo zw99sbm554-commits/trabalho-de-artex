@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trabalho de Artes - História do Rock</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+
+body {
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    background: #000;
+    color: #fff;
+}
+
+section {
+    height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 40px;
+    overflow: hidden;
+    background: #000;
+}
+
+.conteudo {
+    max-width: 880px;
+    background: rgba(0, 0, 0, 0.45);
+    padding: 48px 40px;
+    border-radius: 16px;
+    z-index: 2;
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 0 40px rgba(0,0,0,0.9);
+}
+
+/* Estrela */
+@keyframes girarEstrela {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.estrela-fundo {
+    position: absolute;
+    width: 460px;
+    height: 460px;
+    z-index: 1;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><polygon points="12,22 15,15 22,15 17,10 19,3 12,7 5,3 7,10 2,15 9,15"/></svg>') no-repeat center;
+    background-size: contain;
+    animation: girarEstrela 9s linear infinite;
+    opacity: 0.24;
+}
+
+/* Guitarra */
+.guitarra-esq, .guitarra-dir {
+    position: absolute;
+    width: 240px;
+    height: 190px;
+    opacity: 0.25;
+    z-index: 1;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" fill="%23ffffff" stroke="%23000" stroke-width="10"><polygon points="25,110 65,25 105,70 145,25 185,110 105,125" /><rect x="98" y="15" width="14" height="105" rx="4"/><circle cx="72" cy="75" r="9"/><circle cx="105" cy="75" r="9"/><circle cx="138" cy="75" r="9"/><path d="M25 110 L185 110" stroke="%23000" stroke-width="14"/></svg>') no-repeat center;
+    background-size: contain;
+}
+
+.guitarra-esq { left: 30px; transform: rotate(-38deg); top: 25%; }
+.guitarra-dir { right: 30px; transform: rotate(38deg); top: 25%; }
+
+h1 {
+    margin-bottom: 28px;
+    font-size: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #000000;
+    text-shadow: 0 0 15px rgba(255,255,255,0.8);
+    font-weight: 700;
+}
+
+p { 
+    font-size: 1.4rem; 
+    line-height: 1.8; 
+    text-align: justify;
+}
+
+/* Controles */
+.audio-control, .volume-control {
+    position: fixed;
+    z-index: 100;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    border-radius: 12px;
+    padding: 10px 16px;
+}
+
+.audio-control { bottom: 25px; right: 25px; }
+.volume-control { bottom: 85px; right: 25px; }
+</style>
+</head>
+<body>
+
+<div id="youtube-container" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;">
+    <div id="youtube-player"></div>
+</div>
+
+<button class="audio-control" id="play-btn" onclick="toggleMusic()">
+    <span>🎵</span> LIGAR MÚSICA
+</button>
+
+<div class="volume-control">
+    <label>Volume: <span id="volume-value">38</span>%</label><br>
+    <input type="range" id="volume-slider" min="0" max="100" value="38" style="width:190px;">
+</div>
+
+<section>
+    <div class="estrela-fundo"></div>
+    <div class="guitarra-esq"></div>
+    <div class="conteudo">
+        <h1>1. O Nascimento do Rock</h1>
+        <p>O Rock 'n' Roll surgiu no final dos anos 1940 e início dos anos 1950 nos Estados Unidos. Ele nasceu da mistura de Blues, Gospel, Rhythm and Blues e Country.</p>
+    </div>
+    <div class="guitarra-dir"></div>
+</section>
+
+<section>
+    <div class="estrela-fundo"></div>
+    <div class="guitarra-esq"></div>
+    <div class="conteudo">
+        <h1>2. Explosão nos Anos 50</h1>
+        <p>Elvis Presley, Chuck Berry e Little Richard tornaram o Rock famoso mundialmente. Músicas como "Rock Around the Clock" mudaram a cultura jovem para sempre.</p>
+    </div>
+    <div class="guitarra-dir"></div>
+</section>
+
+<section>
+    <div class="estrela-fundo"></div>
+    <div class="guitarra-esq"></div>
+    <div class="conteudo">
+        <h1>3. A Invasão Britânica</h1>
+        <p>Nos anos 60, The Beatles, Rolling Stones e Led Zeppelin dominaram o mundo e elevaram o nível do Rock.</p>
+    </div>
+    <div class="guitarra-dir"></div>
+</section>
+
+<section>
+    <div class="estrela-fundo"></div>
+    <div class="guitarra-esq"></div>
+    <div class="conteudo">
+        <h1>4. Diversificação e Rebeldia</h1>
+        <p>Nos anos 70 a 90 surgiram Punk, Heavy Metal, Glam Rock e Grunge. O Rock se tornou um símbolo de rebeldia.</p>
+    </div>
+    <div class="guitarra-dir"></div>
+</section>
+
+<section>
+    <div class="estrela-fundo"></div>
+    <canvas id="fireworks-canvas" style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:3; pointer-events:none;"></canvas>
+    <div class="guitarra-esq"></div>
+    <div class="conteudo">
+        <h1>5. O Legado Eterno do Rock</h1>
+        <p>Mais de 70 anos depois, o Rock ainda influencia toda a música moderna. Sua energia e rebeldia continuam vivas.</p>
+        <h2 style="color:#fff; margin-top:40px; font-size:2.4rem;">ROCK 'N' ROLL NEVER DIES</h2>
+        
+        <button onclick="launchFireworks()" style="margin-top:40px; padding:18px 40px; font-size:1.5rem; background:#e63946; color:white; border:none; border-radius:12px; cursor:pointer; font-weight:bold;">
+            Obrigado pela Atenção 🎆
+        </button>
+    </div>
+    <div class="guitarra-dir"></div>
+</section>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+// Música
+let player;
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('youtube-player', {
+        height: '1', width: '1',
+        videoId: 'hlEqigrgCWw',
+        playerVars: { 'autoplay': 1, 'controls': 0, 'loop': 1, 'playlist': 'hlEqigrgCWw' },
+        events: { 'onReady': onPlayerReady }
+    });
+}
+
+function onPlayerReady(event) {
+    event.target.setVolume(38);
+    event.target.playVideo();
+}
+
+// Volume
+const slider = document.getElementById('volume-slider');
+const volumeValue = document.getElementById('volume-value');
+slider.addEventListener('input', () => {
+    const vol = parseInt(slider.value);
+    volumeValue.textContent = vol;
+    if (player) player.setVolume(vol);
+});
+
+function toggleMusic() {
+    if (!player) return;
+    const btn = document.getElementById('play-btn');
+    if (player.getPlayerState() === YT.PlayerState.PLAYING) {
+        player.pauseVideo();
+        btn.innerHTML = `<span>🎵</span> LIGAR MÚSICA`;
+    } else {
+        player.playVideo();
+        btn.innerHTML = `<span>⏸️</span> PAUSAR MÚSICA`;
+    }
+}
+
+// Fogos
+const canvas = document.getElementById('fireworks-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function createFirework() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * 0.5;
+    const colors = ['#e63946', '#ffffff', '#ffd700', '#00ffcc'];
+    for (let i = 0; i < 120; i++) {
+        particles.push({x, y, vx: Math.random()*12-6, vy: Math.random()*12-9, radius: Math.random()*5+2, color: colors[Math.floor(Math.random()*colors.length)], alpha: 1});
+    }
+}
+
+function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for (let i = particles.length-1; i >= 0; i--) {
+        let p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.2;
+        p.alpha -= 0.02;
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI*2);
+        ctx.fill();
+    }
+    requestAnimationFrame(animate);
+}
+animate();
+
+function launchFireworks() {
+    for (let i = 0; i < 15; i++) {
+        setTimeout(createFirework, i * 80);
+    }
+}
+</script>
+
+</body>
+</html>
